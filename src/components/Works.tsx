@@ -4,6 +4,22 @@ import React, { useState, useRef, useEffect } from "react";
 import { motion, AnimatePresence, useInView } from "framer-motion";
 import { X, ChevronLeft, ChevronRight, Maximize2 } from "lucide-react";
 
+// Local image imports
+import work1 from "@/assets/images/works/1.jpg";
+import work2 from "@/assets/images/works/2.jpg";
+import work3 from "@/assets/images/works/3.jpg";
+import work4 from "@/assets/images/works/4.jpg";
+import work5 from "@/assets/images/works/5.jpg";
+import work6 from "@/assets/images/works/6.jpg";
+import work7 from "@/assets/images/works/7.jpg";
+import work8 from "@/assets/images/works/8.jpg";
+import work10 from "@/assets/images/works/10.jpg";
+import work11 from "@/assets/images/works/11.jpg";
+import work12 from "@/assets/images/works/12.jpg";
+import work13 from "@/assets/images/works/13.jpg";
+import work15 from "@/assets/images/works/15.jpg";
+import work16 from "@/assets/images/works/16.jpg";
+
 interface WorkItem {
   id: number;
   url: string;
@@ -14,97 +30,86 @@ interface WorkItem {
 const workItems: WorkItem[] = [
   {
     id: 1,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUBLbEFWHPgxrmahrcwJhV9xohnTiWXDuK98JYEOhWDSDSkUeNRUiUQSQ0boAfvH98C73uSG9eO2ktil4M4gjs--iwlpU4X26B6kQjiYhZ5bJ35G9ivTshB_Q9PyWt0FiMHSndav6NmURg5xt9SNjtO_4e4MP6O_prZbQ5q5rFllGliTpMT3u_X4Vw4a8L83_wbYiOj36ey65srTiVJFtR6sU-Ti3xA0uSh_apI=w1280",
+    url: work1.src,
     title: "لوحة حروف بارزة معدنية مضيئة",
     category: "حروف بارزة",
   },
   {
     id: 2,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUAcWFEtuLbfFNnkEQQwji6VTdSKDr13UUFmHJRWRa88whmZgDSN5pYlxBHJVU0yCZ66vVXIbTKGbvnqD49-IDF9z74wuXpsoACtxjt7VRLtQXfLhLZLXHiu3V2VlJ-JppQ7ImSSD_2B-H19NZrBo9XeTAPKuuPT11G3P98HaI3jGKYEUeDjiaKiEaY3Db_bsgSlm-IhlC1mtxPMau5rLDwWN5I4anwilWTr=w1280",
+    url: work2.src,
     title: "واجهة لوحة إعلانية خارجية فاخرة",
     category: "لوحات خارجية",
   },
   {
     id: 3,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUB7pWuJyNhyMEzQcw7ooYjCW4ignEGzk9AFLWMf1Q0k6QsQUB8GRAwHuOolPLyWfch9-yzjiVqy6wRJdHx0TJT7BdwODREizykgpgg5BiEudplFETxiYJvTc997SeJo5WNsxtmojL1TzzfWVB2GwcjT07qg99lI7VsMPaqAayVG2lbjDcL6Wfg9qJoPrJoBKoHl5LXAbbJ-1iFqZBiCHeV3uV0fbhO7tVSSJjw=w1280",
+    url: work3.src,
     title: "هوية وشعار مضيء لشركة تجارية",
     category: "حروف بارزة",
   },
   {
     id: 4,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUDTd2qsB0dXj4sebHmTOA_wOOoWLNu4Yo7xZco6nIfnw0RnI8OgKfzhGrCnLyG2FlQTF2BmIemM4tXddBdyv0K4smdTlZE8tySbvwMeT6YdKDhRZ1oobSOHF_DkjdkW6STDDTBaAu2hZY3McJ0xbvkrbMJ2od_YBScGIx3RLMorlwuFtHjwGtF5DOOz3lj_PVIYWvvdeuWBP5Hwo47hrKh6LkcFJiH634k5Sig=w1280",
+    url: work4.src,
     title: "شعار داخلي وحروف بارزة ذهبية للمكاتب",
     category: "لوحات داخلية",
   },
   {
     id: 5,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUBBrJ7slLUt-KWuL3zAyS3IqAbixnsRRalDgtWpdGyoJoiRUjwMlBDv8cFn74yPzDQ2tOv-cExEGxYrU2TuSRM1FNfWhwbzNIFYGQfIY8idLq-z2yhWsJ91JLVrSsjcMxI0Mus1E-dRI9YxhojXbuWN__SkLeFi6j7qkILg6B1G_qMEV-EaUYKgbqIeHYM2fgAB3jOuEFggikWtqhj-ILhx0O6GfkBmvhuZ=w1280",
+    url: work5.src,
     title: "شعار مضيء بخلفية إكريليك فاخرة",
     category: "لوحات داخلية",
   },
   {
     id: 6,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUBz1R8XaAhT1N2zcQcYq56EdCEuKoV3iUp3rnJ9STaPRSMH-S1MIGdBNGpfuUpzTt7X9CqViAw7ICPJ86eiysoDImyekg3f991ji9ZeNDUBxWuY3pwMbdrVm_J_IKevtLKBUYn4o72DxcOMukLe2KJjWLiMbG6C51gNMZfGUNfAOx3r7nIW0EaRlOq1OMEc4tE63IadYscGWe9ZvKNzfhwTzH9-4KAoaGlxVi8=w1280",
+    url: work6.src,
     title: "لوحة حروف بارزة حمراء مضيئة للواجهات",
     category: "حروف بارزة",
   },
   {
     id: 7,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUBevGqsVigsNTumPCo0Ub5P9Zy_McS9Bd1ARdmH_O78uttDYgZgg1wztIykIKObSmrGx9gPtSliDAJ6iy_qy3CfiUWM37H4hQqsg_eP6Oe36bBINzNp5rB-RYYpKiIe129rTCe6TkanIp9eQH1D2XbJtkZUR9YLLaGq8vo5X2_dAdQzvmpSo93Qdmq9JFSfXprXVOFfz2MYj-j9y1IQKN5VJpzWpxTfbA=w1280",
+    url: work7.src,
     title: "لوحة حروف بارزة ستانلس ستيل مصقول",
     category: "حروف بارزة",
   },
   {
     id: 8,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUDgxLAzTp6FuwZoYppYskwQDVhIcHdc_IeNzu7uCwRCP2US1c7k5zocta5cxXEbSXI8ptS23IeZ2cfQ3vh5z73oLyBXf-E21IBpz6U2x6p4WKkVWt9DZN_k1-ldCzamHAps8txJxbq6aNQkrG3SJXYtCaGFJWHr3EF1lQo7UkBbAx3L1fv3wfWG3eHbW43U4TXX2nn4A7fEEga8FWH7mhS6jk2XSCnUxWOzJjI=w1280",
+    url: work8.src,
     title: "حروف مضيئة إضاءة خلفية هالو (Halo)",
     category: "حروف بارزة",
   },
-  {
-    id: 9,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUCm7FomoBIt9fwYlhd5M45aFm4GxQGkXJcgKSyGMgsmlaFcYuPliSQ7XsiI3wJu-RguCze-RzKY8w0GUfilrlStbb4pKfwe9K-OtSvvvYTWGFzsa1G079XOF4yb_vzyakzuG-R0fNRQrlPmtvfhHGUIbhDvgywT90RFu-EWZDpQ-p5k-a4fjtBzI3I_Uh2XaY7CCtAXh9V_EvSC7nixIDM58wwxFibj_rci=w1280",
-    title: "شعار وحروف بارزة فاخرة في استقبال شركة",
-    category: "لوحات داخلية",
-  },
+
   {
     id: 10,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUB4XqDEpbxNRFEdoCkCq88tM7_69oc2fWjN6WXt3JOUA4qislCfI8gt0XzCbzTMqeDGH8RlsTCLiz9OTdazR2tNeMVGS9twS9NgW0gvrpRskcif1Rm9KVT-bJ_vyFHZB1pPbTC5YwnIT-BpWdmtfAWTaGZ9NyottyQAqwK52GMzsWeKGmzBfSUrhu5Fn30Nga82nSupcrf47fHYiAwfeth-OGk7FQaU4xqH29U=w1280",
+    url: work10.src,
     title: "واجهة إعلانية مضيئة لمجمع تجاري",
     category: "لوحات خارجية",
   },
   {
     id: 11,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUDyTtF7cm_6B9CQeO0okPk8mf3yBVkR44Jb9g7eAujIQ2I6QcXIissT3TgUfXOMBQKyUpNa2B-H7VvH1r79S8T4_E1_2y2d8XXdmRzHTPfirC_X7UdqqUxElSYfEE68FT25o59Dm31eoH40dCfL8jhRgQvbv6HE-wjuOgNTy3P7cVjOmgaM9YOQT7s7UnDLfo31Dfqmwk8KMjVZr2mkk7XiWlpKEGAJOwmhj5g=w1280",
+    url: work11.src,
     title: "تفاصيل حروف بارزة بتشطيب ليزر دقيق",
     category: "حروف بارزة",
   },
   {
     id: 12,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUCGLPeWTt3HSECUArqgmvXL5B8xqPIBDOX4dLxmV9GVXiFN-2EKwbXoZ_A_a5sGvyyG8s9PYStbj7CA3dlnK-RVt7XZkUNPt4suyuAhx3VAJOg6DsvOyws3HKvlnSlMG89-L9bHvbIZoOZ2GwsM8IwqXEzRXErYH6HoRLNY5NUgwr8ZcX8hpPx8=w1280",
+    url: work12.src,
     title: "لوحة إعلانية خارجية للواجهات والمحلات",
     category: "لوحات خارجية",
   },
   {
     id: 13,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUCSjQ0ml5iRg8kdDQacv_RTfjeyvV4DNUktyq4_PdUYJUbiCIhEBQk2d2pkw66vogJVwrspRHgCj6t0KNVgZMODhd8eEkqmbBh6pqMY9y7eE3Y1M_i48MSRcQFOPDVe_jZSGWAKWVto6eLGDk2RWA7nApjSlxNL0KQY5HXQCmhNfB7PoT7f0N45=w1280",
+    url: work13.src,
     title: "شعار وحروف مضيئة للمعارض والصالات",
     category: "لوحات داخلية",
   },
   {
-    id: 14,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUD-5aMDRN0E53x6dQHRpYYmA699naxceAdltnDzOmHiP0caTlkGbNJXAoQncM46NYxkS9lMVt91xpdYOiWl_ZbCRJlooVlGhl41zDyBN_LwPjb66jAEDfcRiVfHbYyj9sVGKviNMmdIzuaXBO46jY-LHxZ7QzS7voom3eGZfeyUexvr1NQxHzONUMWSofE0WLJP9eCaxPP3Xa0aDVNsRofeWkHF0Pt703sQ=w1280",
-    title: "لوحة استقبال رئيسية ستانلس ستيل ذهبي",
-    category: "لوحات داخلية",
-  },
-  {
     id: 15,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUDOihpcc5nQI_qsJl9wby2owJqQYHuOsYkB3_rjW6o5PnT12vPwMBUJIlSMdKrHf5GeMcidzwp6m7Ug4LpfXhL7wqXRLl42kYPz2UAumr4TAWBFVFqT3ZaU-wQ4ZUCbafWDz-_HRllWPrEkSQKpuyOQSkJ1EzOfKUVd0ngML1lzXjjliNSdJAzkfSQ=w1280",
+    url: work15.src,
     title: "شعار وحروف بارزة لعلامة تجارية كبرى",
     category: "حروف بارزة",
   },
   {
     id: 16,
-    url: "https://lh3.googleusercontent.com/sitesv/AA5AbUBu231uNiyDCXIHgzMAFGvkgj51Hw727bFmLIyw1NBxshOV84UROpFe7-Aw6VNEFTrfciRmw2vZFN4AYNg3ooDDmLt_3woESenPqL4U75S5qwwGRMkAZyKAFBSlUKOWIPaykm0salOOd1lUxO7HomU7t_M2nXJmNXHAenpSuIdYJ7RESFEOj4bSL608j42TGNyAWMd62FFnMuXNnoQtgKLAWCTE_1JyQQvcx3A=w1280",
+    url: work16.src,
     title: "لوحة جدارية ضخمة للشركات والمباني",
     category: "لوحات خارجية",
   },
@@ -163,11 +168,10 @@ export default function Works() {
             <button
               key={category}
               onClick={() => setActiveCategory(category)}
-              className={`rounded-full px-6 py-2 text-sm font-bold transition-all duration-300 ${
-                activeCategory === category
-                  ? "bg-brand-blue text-white shadow-lg shadow-brand-blue/25 scale-105"
-                  : "bg-surface border border-border text-text-muted hover:border-brand-blue/30 hover:text-text"
-              }`}
+              className={`rounded-full px-6 py-2 text-sm font-bold transition-all duration-300 ${activeCategory === category
+                ? "bg-brand-blue text-white shadow-lg shadow-brand-blue/25 scale-105"
+                : "bg-surface border border-border text-text-muted hover:border-brand-blue/30 hover:text-text"
+                }`}
             >
               {category}
             </button>
